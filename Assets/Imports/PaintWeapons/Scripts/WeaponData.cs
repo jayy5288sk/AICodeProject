@@ -4,6 +4,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "WeaponData", menuName = "Game/Weapon Data")]
 public class WeaponData : ScriptableObject
 {
+    // 외부 무기 스탯과 짝을 맞추는 번호 (SMG 1, SG 2, AR 3, SR 4)
+    [SerializeField] private int _weaponId;
     [SerializeField] private Sprite _weaponSprite;
 
     [Header("탄환")]
@@ -18,6 +20,7 @@ public class WeaponData : ScriptableObject
     [SerializeField] private Sprite[] _expireFrames;
     [SerializeField] private float _effectFrameRate = 12f;
 
+    public int WeaponId => _weaponId;
     public Sprite WeaponSprite => _weaponSprite;
     public Sprite[] FlightFrames => _flightFrames;
     public float FlightFrameRate => _flightFrameRate;

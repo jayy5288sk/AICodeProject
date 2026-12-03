@@ -1,43 +1,47 @@
 using System;
 using UnityEngine;
 
-// 발사 시 정해진 방향으로 직선 비행하는 탄환. 적에게 닿으면 데미지를 준다.
-// 비관통 탄환은 첫 적에게 닿으면 풀로 돌아가고, 관통 탄환은 계속 날아가 뒤에 있는 적도 맞힌다.
-// 모양과 이펙트는 발사한 무기의 WeaponData를 따른다.
-// 명중하면 적 몸통에 피격 이펙트를, 수명이 끝나면 마지막 위치에 만료 이펙트를 재생한다.
+// 발사 시 정해진 방향으로 직선 비행하는 탄환. 대상 레이어의 IDamageable에 닿으면 데미지를 준다.
+// 비관통 탄환은 첫 대상에게 닿으면 풀로 돌아가고, 관통 탄환은 계속 날아가 뒤에 있는 대상도 맞힌다.
+// 데미지, 관통, 수명은 발사할 때 받고, 모양과 이펙트는 발사한 무기의 WeaponData를 따른다.
+// 명중하면 대상 몸통에 피격 이펙트를, 수명이 끝나면 마지막 위치에 만료 이펙트를 재생한다.
 public class Bullet : MonoBehaviour
 {
     [SerializeField] private Rigidbody _rigidbody;
     [SerializeField] private SpriteRenderer _spriteRenderer;
     [SerializeField] private float _moveSpeed = 8f;
-    [SerializeField] private int _damage = 20;
-    // 발사 후 풀로 돌아가기까지의 시간(초). 관통 탄환은 이 시간이 지나야 사라진다.
-    [SerializeField] private float _lifeTime = 2f;
-    // 카메라 각도에 맞춰 스프라이트를 눕히는 기울기
-    [SerializeField] private float _tiltAngle = 45f;
+    // 데미지를 줄 대상의 레이어
+    [SerializeField] private LayerMask _targetLayerMask;
 
     private WeaponData _weaponData;
+    private IncrementalNumber _damage;
     private Vector3 _moveDirection;
     private bool _isPiercing;
+    private float _lifeTime;
     private float _elapsedTime;
     private float _animationTime;
     private bool _isReleased;
     private Action<Bullet> _releaseToPool;
     private SpriteEffectSpawner _spriteEffectSpawner;
+    private Transform _cameraTransform;
 
     // 풀에서 처음 생성될 때 한 번만 호출한다.
-    public void Initialize(Action<Bullet> releaseToPool, SpriteEffectSpawner spriteEffectSpawner)
+    public void Initialize(Action<Bullet> releaseToPool, SpriteEffectSpawner spriteEffectSpawner, Transform cameraTransform)
     {
         _releaseToPool = releaseToPool;
         _spriteEffectSpawner = spriteEffectSpawner;
+        _cameraTransform = cameraTransform;
     }
 
-    public void Launch(Vector3 startPosition, Vector3 direction, bool isPiercing, WeaponData weaponData)
+    public void Launch(Vector3 startPosition, Vector3 direction, IncrementalNumber damage, bool isPiercing,
+        float lifeTime, WeaponData weaponData)
     {
         transform.position = startPosition;
         _rigidbody.position = startPosition;
         _moveDirection = direction;
+        _damage = damage;
         _isPiercing = isPiercing;
+        _lifeTime = lifeTime;
         _weaponData = weaponData;
         _elapsedTime = 0f;
         _animationTime = 0f;
@@ -62,11 +66,11 @@ public class Bullet : MonoBehaviour
         MoveStraight();
     }
 
-    // 스프라이트의 오른쪽(탄두)이 진행 방향을 향하도록 돌린다.
+    // 스프라이트의 오른쪽(탄두)이 진행 방향을 향하도록 돌리고, 카메라 각도만큼 눕힌다.
     private void RotateSprite(Vector3 direction)
     {
         float angle = Mathf.Atan2(direction.z, direction.x) * Mathf.Rad2Deg;
-        _spriteRenderer.transform.localRotation = Quaternion.Euler(_tiltAngle, 0f, angle);
+        _spriteRenderer.transform.rotation = Quaternion.Euler(_cameraTransform.eulerAngles.x, 0f, angle);
         // 왼쪽으로 날아갈 때 위아래가 뒤집혀 보이지 않게 한다.
         _spriteRenderer.flipY = direction.x < 0f;
     }
@@ -104,21 +108,27 @@ public class Bullet : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!other.TryGetComponent(out EnemyHealth enemyHealth))
+        // 대상 레이어가 아니면 무시한다.
+        if ((_targetLayerMask.value & (1 << other.gameObject.layer)) == 0)
         {
             return;
         }
 
-        // 이미 풀로 돌아간 탄환은 같은 물리 프레임에 다른 적과 닿아도 처리하지 않는다.
+        if (!other.TryGetComponent(out IDamageable damageable))
+        {
+            return;
+        }
+
+        // 이미 풀로 돌아간 탄환은 같은 물리 프레임에 다른 대상과 닿아도 처리하지 않는다.
         if (_isReleased)
         {
             return;
         }
 
-        // 적이 죽어 비활성화되면 콜라이더 위치를 읽을 수 없으므로, 데미지를 주기 전에 저장한다.
+        // 대상이 죽어 비활성화되면 콜라이더 위치를 읽을 수 없으므로, 데미지를 주기 전에 저장한다.
         Vector3 hitPosition = other.bounds.center;
-        enemyHealth.TakeDamage(_damage);
-        // 적 콜라이더 중심(몸통)에 피격 이펙트를 재생한다.
+        damageable.TakeDamage(_damage);
+        // 콜라이더 중심(몸통)에 피격 이펙트를 재생한다.
         _spriteEffectSpawner.Spawn(_weaponData.HitFrames, _weaponData.EffectFrameRate, hitPosition);
 
         // 관통 탄환은 풀로 돌아가지 않고 계속 날아간다.

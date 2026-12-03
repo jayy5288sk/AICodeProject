@@ -189,6 +189,6 @@ MonoBehaviour:
   _rigidbody: {fileID: 2284295181676591496}
   _spriteRenderer: {fileID: 7952073235517212323}
   _moveSpeed: 8
-  _damage: 20
-  _lifeTime: 2
-  _tiltAngle: 45
+  _targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 256

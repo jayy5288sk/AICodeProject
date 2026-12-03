@@ -1,37 +1,29 @@
 using UnityEngine;
-using UnityEngine.Pool;
 
 // 사거리 안의 Enemy Layer 적 중 가장 가까운 적을 타겟으로 정하고, 일정 간격으로 탄환을 발사한다.
-// 탄환은 ObjectPool로 재사용한다.
+// 탄환 생성과 재사용은 BulletSpawner가 맡는다.
 public class PlayerAutoAttack : MonoBehaviour
 {
     // 한 번에 감지할 수 있는 최대 적 수 (탐색 결과를 담는 배열 크기)
     private const int MAX_DETECT_COUNT = 16;
 
     [SerializeField] private PlayerWeapon _playerWeapon;
-    [SerializeField] private Bullet _bulletPrefab;
-    // 탄환의 피격·만료 이펙트를 재생해 줄 스포너 (탄환 생성 시 전달)
-    [SerializeField] private SpriteEffectSpawner _spriteEffectSpawner;
+    [SerializeField] private BulletSpawner _bulletSpawner;
     [SerializeField] private LayerMask _enemyLayer;
     [SerializeField] private float _attackRange = 6f;
     [SerializeField] private float _fireInterval = 1f;
 
-    [Header("탄환 풀")]
-    [SerializeField] private int _poolDefaultCapacity = 10;
-    [SerializeField] private int _poolMaxSize = 20;
+    [Header("탄환")]
+    // 가수 x 10^지수. 기본값은 20
+    [SerializeField] private IncrementalNumber _damage = new IncrementalNumber(2, 1);
+    // 발사한 탄환이 사라지기까지의 시간(초). 관통 탄환은 이 시간이 지나야 사라진다.
+    [SerializeField] private float _bulletLifeTime = 2f;
 
     private readonly Collider[] _detectedEnemies = new Collider[MAX_DETECT_COUNT];
-    private ObjectPool<Bullet> _bulletPool;
     private float _fireTimer;
 
     // 현재 조준 중인 적. 없으면 null
     public Collider CurrentTarget { get; private set; }
-
-    private void Awake()
-    {
-        _bulletPool = new ObjectPool<Bullet>(CreateBullet, OnGetBullet, OnReleaseBullet, OnDestroyBullet,
-            true, _poolDefaultCapacity, _poolMaxSize);
-    }
 
     private void Update()
     {
@@ -94,29 +86,7 @@ public class PlayerAutoAttack : MonoBehaviour
         // 방향은 발사 시점에 한 번만 정하고, 탄환은 그 방향으로 직선 이동한다.
         Vector3 direction = (targetCenter - startPosition).normalized;
 
-        Bullet bullet = _bulletPool.Get();
-        bullet.Launch(startPosition, direction, _playerWeapon.IsPiercing, _playerWeapon.WeaponData);
-    }
-
-    private Bullet CreateBullet()
-    {
-        Bullet bullet = Instantiate(_bulletPrefab);
-        bullet.Initialize(_bulletPool.Release, _spriteEffectSpawner);
-        return bullet;
-    }
-
-    private void OnGetBullet(Bullet bullet)
-    {
-        bullet.gameObject.SetActive(true);
-    }
-
-    private void OnReleaseBullet(Bullet bullet)
-    {
-        bullet.gameObject.SetActive(false);
-    }
-
-    private void OnDestroyBullet(Bullet bullet)
-    {
-        Destroy(bullet.gameObject);
+        _bulletSpawner.Fire(startPosition, direction, _damage, _playerWeapon.IsPiercing, _bulletLifeTime,
+            _playerWeapon.WeaponData);
     }
 }

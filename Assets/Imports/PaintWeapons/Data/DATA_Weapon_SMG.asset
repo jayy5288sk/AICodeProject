@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e90f386121fe14458a611d3b49b1d30, type: 3}
   m_Name: DATA_Weapon_SMG
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  _weaponId: 1
   _weaponSprite: {fileID: 21300000, guid: 5a3c0d4abe146a440a0552e77af9d085, type: 3}
   _flightFrames:
   - {fileID: -7830223178138874221, guid: 97a6de6d771b7e74ea216863cc9249bb, type: 3}
