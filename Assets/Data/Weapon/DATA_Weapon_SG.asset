@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e90f386121fe14458a611d3b49b1d30, type: 3}
+  m_Name: DATA_Weapon_SG
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  _weaponSprite: {fileID: 21300000, guid: b366b72c20b079544be16eeefc0c4306, type: 3}
+  _flightFrames:
+  - {fileID: 2302325221426833323, guid: 4f9d988844816784faf5e3cf81b16ea3, type: 3}
+  - {fileID: -4680313222653355272, guid: 4f9d988844816784faf5e3cf81b16ea3, type: 3}
+  - {fileID: 7436451124302085733, guid: 4f9d988844816784faf5e3cf81b16ea3, type: 3}
+  - {fileID: -7607144256798085427, guid: 4f9d988844816784faf5e3cf81b16ea3, type: 3}
+  - {fileID: 6204617280303007426, guid: 4f9d988844816784faf5e3cf81b16ea3, type: 3}
+  - {fileID: 423142798551082908, guid: 4f9d988844816784faf5e3cf81b16ea3, type: 3}
+  _flightFrameRate: 24
+  _hitFrames:
+  - {fileID: -2544137844510257136, guid: 270ea51ad2cd28349a97b6303aa3ec2f, type: 3}
+  - {fileID: 3456361057717190309, guid: 270ea51ad2cd28349a97b6303aa3ec2f, type: 3}
+  - {fileID: 2351613657773333579, guid: 270ea51ad2cd28349a97b6303aa3ec2f, type: 3}
+  _expireFrames:
+  - {fileID: -2646382750680787427, guid: 88a79b84d6c42634ebd26eda9848797a, type: 3}
+  - {fileID: 1095224015792399629, guid: 88a79b84d6c42634ebd26eda9848797a, type: 3}
+  - {fileID: 4399960695619240195, guid: 88a79b84d6c42634ebd26eda9848797a, type: 3}
+  - {fileID: -3953904496544776608, guid: 88a79b84d6c42634ebd26eda9848797a, type: 3}
+  _effectFrameRate: 12

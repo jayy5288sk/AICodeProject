@@ -320,56 +320,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2141935572}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &264015858
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 264015860}
-  - component: {fileID: 264015859}
-  m_Layer: 0
-  m_Name: PaintSplatSpawner
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &264015859
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 264015858}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8566f8887745c143ad9496f6d78a6fc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PaintSplatSpawner
-  _paintSplatPrefab: {fileID: 2378866720504076772, guid: 637b54789d5dc714fb24e379765ac6db, type: 3}
-  _cameraTransform: {fileID: 1877896288}
-  _groundProjectionDepth: 2
-  _bodyProjectionDepth: 0.5
-  _poolDefaultCapacity: 10
-  _poolMaxSize: 20
---- !u!4 &264015860
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 264015858}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &394311647
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -427,6 +377,55 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 63924df6f9625e844a553a9f70e46880, type: 3}
+--- !u!1 &603845316
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 603845318}
+  - component: {fileID: 603845317}
+  m_Layer: 0
+  m_Name: SpriteEffectSpawner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &603845317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 603845316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2352aef467f44dd44b691d31d346d059, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteEffectSpawner
+  _spriteEffectPrefab: {fileID: 1868883461117155109, guid: ff90346657797ac4482261c40b038eae, type: 3}
+  _cameraTransform: {fileID: 1877896288}
+  _cameraOffset: 0.5
+  _poolDefaultCapacity: 10
+  _poolMaxSize: 20
+--- !u!4 &603845318
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 603845316}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &732457577
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -590,6 +589,7 @@ MonoBehaviour:
   _playerAutoAttack: {fileID: 2141935573}
   _weaponRenderer: {fileID: 2035737931}
   _muzzlePoint: {fileID: 964137516}
+  _weaponData: {fileID: 11400000, guid: fe4cacc8e839a1d4f83bb2db804eba79, type: 2}
   _tiltAngle: 45
   _isPiercing: 0
 --- !u!1 &964137515
@@ -1047,7 +1047,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 0c3521c1f8bd455429c42706efc3d700, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 03fa9f4f16e14d845aa9929f1272a4a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1272,7 +1272,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAutoAttack
   _playerWeapon: {fileID: 959805389}
   _bulletPrefab: {fileID: 954778907633214179, guid: a8857ad58a19b764aaab5c7f47e8cfe0, type: 3}
-  _paintSplatSpawner: {fileID: 264015859}
+  _spriteEffectSpawner: {fileID: 603845317}
   _enemyLayer:
     serializedVersion: 2
     m_Bits: 256
@@ -1313,4 +1313,4 @@ SceneRoots:
   - {fileID: 784126690}
   - {fileID: 13949985}
   - {fileID: 394311647}
-  - {fileID: 264015860}
+  - {fileID: 603845318}

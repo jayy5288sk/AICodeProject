@@ -6,7 +6,7 @@ TextureImporter:
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 1
+    enableMipMap: 0
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -37,24 +37,24 @@ TextureImporter:
     filterMode: 1
     aniso: 1
     mipBias: 0
-    wrapU: 0
-    wrapV: 0
-    wrapW: 0
-  nPOTScale: 1
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 0
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 170
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
-  alphaIsTransparency: 0
+  alphaIsTransparency: 1
   spriteTessellationDetail: -1
-  textureType: 0
+  textureType: 8
   textureShape: 1
   singleChannelComponent: 0
   flipbookRows: 1
@@ -121,7 +121,95 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: Non_ShotSprite_SMG-Photoroom_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 143
+        height: 202
+      alignment: 9
+      pivot: {x: 0.52097905, y: 0.5247525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5e6f1cce8edf5af0800000000000000
+      internalID: -405360736548721059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Non_ShotSprite_SMG-Photoroom_1
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 0
+        width: 147
+        height: 202
+      alignment: 9
+      pivot: {x: 0.48979592, y: 0.490099}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 903f55b2e7c258990800000000000000
+      internalID: -7384447093599505655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Non_ShotSprite_SMG-Photoroom_2
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 0
+        width: 155
+        height: 202
+      alignment: 9
+      pivot: {x: 0.4967742, y: 0.4579208}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac8955325416b7490800000000000000
+      internalID: -7747491784387356470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Non_ShotSprite_SMG-Photoroom_3
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 0
+        width: 167
+        height: 202
+      alignment: 9
+      pivot: {x: 0.4311377, y: 0.44059405}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caac03a71edfc29c0800000000000000
+      internalID: -3950503628251280724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -135,7 +223,11 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Non_ShotSprite_SMG-Photoroom_0: -405360736548721059
+      Non_ShotSprite_SMG-Photoroom_1: -7384447093599505655
+      Non_ShotSprite_SMG-Photoroom_2: -7747491784387356470
+      Non_ShotSprite_SMG-Photoroom_3: -3950503628251280724
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

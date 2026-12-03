@@ -6,7 +6,7 @@ TextureImporter:
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 1
+    enableMipMap: 0
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -37,24 +37,24 @@ TextureImporter:
     filterMode: 1
     aniso: 1
     mipBias: 0
-    wrapU: 0
-    wrapV: 0
-    wrapW: 0
-  nPOTScale: 1
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 0
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 200
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
-  alphaIsTransparency: 0
+  alphaIsTransparency: 1
   spriteTessellationDetail: -1
-  textureType: 0
+  textureType: 8
   textureShape: 1
   singleChannelComponent: 0
   flipbookRows: 1
@@ -121,7 +121,139 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: CrayonSmgBullet_RmvBG_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 60
+        height: 234
+      alignment: 9
+      pivot: {x: 0.525, y: 0.4594017}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39e800b7185755390800000000000000
+      internalID: -7830223178138874221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrayonSmgBullet_RmvBG_1
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 0
+        width: 118
+        height: 234
+      alignment: 9
+      pivot: {x: 0.4957627, y: 0.46153846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a742df1477995fa0800000000000000
+      internalID: -5811447319139039327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrayonSmgBullet_RmvBG_2
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 0
+        width: 132
+        height: 234
+      alignment: 9
+      pivot: {x: 0.54545456, y: 0.4679487}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aba365987e8d1a400800000000000000
+      internalID: 333786336355302074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrayonSmgBullet_RmvBG_3
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 0
+        width: 144
+        height: 234
+      alignment: 9
+      pivot: {x: 0.6388889, y: 0.4722222}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e93cbfc8adce29f0800000000000000
+      internalID: -491229184413386263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrayonSmgBullet_RmvBG_4
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 0
+        width: 182
+        height: 234
+      alignment: 9
+      pivot: {x: 0.74725276, y: 0.47435898}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c59c32bea0b71a50800000000000000
+      internalID: 6491851652238972357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrayonSmgBullet_RmvBG_5
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 0
+        width: 180
+        height: 234
+      alignment: 9
+      pivot: {x: 0.6, y: 0.48290598}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 806dbfede1a7f59d0800000000000000
+      internalID: -2783371771683023352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -135,7 +267,13 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      CrayonSmgBullet_RmvBG_0: -7830223178138874221
+      CrayonSmgBullet_RmvBG_1: -5811447319139039327
+      CrayonSmgBullet_RmvBG_2: 333786336355302074
+      CrayonSmgBullet_RmvBG_3: -491229184413386263
+      CrayonSmgBullet_RmvBG_4: 6491851652238972357
+      CrayonSmgBullet_RmvBG_5: -2783371771683023352
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

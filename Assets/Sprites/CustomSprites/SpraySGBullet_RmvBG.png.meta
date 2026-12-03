@@ -6,7 +6,7 @@ TextureImporter:
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 1
+    enableMipMap: 0
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -37,24 +37,24 @@ TextureImporter:
     filterMode: 1
     aniso: 1
     mipBias: 0
-    wrapU: 0
-    wrapV: 0
-    wrapW: 0
-  nPOTScale: 1
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 0
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 200
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
-  alphaIsTransparency: 0
+  alphaIsTransparency: 1
   spriteTessellationDetail: -1
-  textureType: 0
+  textureType: 8
   textureShape: 1
   singleChannelComponent: 0
   flipbookRows: 1
@@ -121,7 +121,139 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: SpraySGBullet_RmvBG_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 35
+        height: 234
+      alignment: 9
+      pivot: {x: 0.54285717, y: 0.4871795}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba7a194379083ff10800000000000000
+      internalID: 2302325221426833323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpraySGBullet_RmvBG_1
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 0
+        width: 85
+        height: 234
+      alignment: 9
+      pivot: {x: 0.4882353, y: 0.4871795}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fade2edbef2c0fb0800000000000000
+      internalID: -4680313222653355272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpraySGBullet_RmvBG_2
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 0
+        width: 117
+        height: 234
+      alignment: 9
+      pivot: {x: 0.51282054, y: 0.48076922}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56e7495c5e4933760800000000000000
+      internalID: 7436451124302085733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpraySGBullet_RmvBG_3
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 0
+        width: 178
+        height: 234
+      alignment: 9
+      pivot: {x: 0.69101125, y: 0.4871795}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcea5625a9efd6690800000000000000
+      internalID: -7607144256798085427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpraySGBullet_RmvBG_4
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 0
+        width: 197
+        height: 234
+      alignment: 9
+      pivot: {x: 0.76649743, y: 0.508547}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c606bffa8a3b1650800000000000000
+      internalID: 6204617280303007426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SpraySGBullet_RmvBG_5
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 0
+        width: 218
+        height: 234
+      alignment: 9
+      pivot: {x: 0.67431194, y: 0.4871795}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c97e6e4222e4fd500800000000000000
+      internalID: 423142798551082908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -135,7 +267,13 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      SpraySGBullet_RmvBG_0: 2302325221426833323
+      SpraySGBullet_RmvBG_1: -4680313222653355272
+      SpraySGBullet_RmvBG_2: 7436451124302085733
+      SpraySGBullet_RmvBG_3: -7607144256798085427
+      SpraySGBullet_RmvBG_4: 6204617280303007426
+      SpraySGBullet_RmvBG_5: 423142798551082908
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

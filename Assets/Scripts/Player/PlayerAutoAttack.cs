@@ -10,8 +10,8 @@ public class PlayerAutoAttack : MonoBehaviour
 
     [SerializeField] private PlayerWeapon _playerWeapon;
     [SerializeField] private Bullet _bulletPrefab;
-    // 탄환이 사라질 때 물감 자국을 찍어 줄 스포너 (탄환 생성 시 전달)
-    [SerializeField] private PaintSplatSpawner _paintSplatSpawner;
+    // 탄환의 피격·만료 이펙트를 재생해 줄 스포너 (탄환 생성 시 전달)
+    [SerializeField] private SpriteEffectSpawner _spriteEffectSpawner;
     [SerializeField] private LayerMask _enemyLayer;
     [SerializeField] private float _attackRange = 6f;
     [SerializeField] private float _fireInterval = 1f;
@@ -84,27 +84,24 @@ public class PlayerAutoAttack : MonoBehaviour
 
     private void Fire()
     {
-        bool isPiercing = _playerWeapon.IsPiercing;
         Vector3 targetCenter = CurrentTarget.bounds.center;
         Vector3 startPosition = _playerWeapon.MuzzlePoint.position;
 
-        // 관통 탄환은 타겟 몸통 높이에서 출발시켜, 뒤에 있는 적까지 같은 높이로 수평 비행하게 한다.
-        if (isPiercing)
-        {
-            startPosition.y = targetCenter.y;
-        }
+        // 타겟 몸통 높이에서 출발시켜 수평 비행하게 한다.
+        // 빗나가도 바닥 밑으로 내려가지 않아 만료 이펙트가 보이고, 관통 탄환은 뒤의 적까지 맞힐 수 있다.
+        startPosition.y = targetCenter.y;
 
         // 방향은 발사 시점에 한 번만 정하고, 탄환은 그 방향으로 직선 이동한다.
         Vector3 direction = (targetCenter - startPosition).normalized;
 
         Bullet bullet = _bulletPool.Get();
-        bullet.Launch(startPosition, direction, isPiercing);
+        bullet.Launch(startPosition, direction, _playerWeapon.IsPiercing, _playerWeapon.WeaponData);
     }
 
     private Bullet CreateBullet()
     {
         Bullet bullet = Instantiate(_bulletPrefab);
-        bullet.Initialize(_bulletPool.Release, _paintSplatSpawner);
+        bullet.Initialize(_bulletPool.Release, _spriteEffectSpawner);
         return bullet;
     }
 

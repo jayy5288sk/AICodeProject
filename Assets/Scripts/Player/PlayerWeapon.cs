@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // 이동 방향으로 무기를 회전시키고, 왼쪽을 향할 때 무기 이미지가 위아래로 뒤집혀 보이지 않도록 그래픽을 반전한다.
-// 무기 스프라이트가 바뀌면 MuzzlePoint를 스프라이트의 오른쪽 끝 중앙(총구)으로 맞춘다.
+// WeaponData가 바뀌면 무기 스프라이트를 교체하고 MuzzlePoint를 스프라이트의 오른쪽 끝 중앙(총구)으로 맞춘다.
 // 이 컴포넌트는 회전을 담당하는 WeaponPivot 오브젝트에 붙인다.
 public class PlayerWeapon : MonoBehaviour
 {
@@ -12,6 +12,8 @@ public class PlayerWeapon : MonoBehaviour
     [SerializeField] private PlayerAutoAttack _playerAutoAttack;
     [SerializeField] private SpriteRenderer _weaponRenderer;
     [SerializeField] private Transform _muzzlePoint;
+    // 현재 무기. 인스펙터에서 바꾸면 외형, 탄환, 이펙트가 함께 바뀐다.
+    [SerializeField] private WeaponData _weaponData;
     // 플레이어 스프라이트와 같은 기울기(카메라 각도)로 무기를 눕힌다.
     [SerializeField] private float _tiltAngle = 45f;
     // 켜면 탄환이 적을 맞혀도 사라지지 않고 뒤에 있는 적까지 관통한다.
@@ -19,30 +21,33 @@ public class PlayerWeapon : MonoBehaviour
 
     private Transform _weaponGraphic;
     private Vector3 _lastAimDirection;
-    private Sprite _currentSprite;
+    private WeaponData _currentWeaponData;
 
     // 총알이 생성될 위치 (PlayerAutoAttack에서 사용)
     public Transform MuzzlePoint => _muzzlePoint;
     // 이 무기의 탄환이 적을 관통하는지 여부 (PlayerAutoAttack에서 사용)
     public bool IsPiercing => _isPiercing;
+    // 현재 무기 데이터 (PlayerAutoAttack에서 사용)
+    public WeaponData WeaponData => _weaponData;
 
     private void Awake()
     {
         CacheComponents();
+        ApplyWeaponData();
     }
 
     private void Update()
     {
-        UpdateMuzzle();
+        UpdateWeapon();
         UpdateAim();
     }
 
-    private void UpdateMuzzle()
+    private void UpdateWeapon()
     {
-        // 스프라이트가 교체되었을 때만 총구 위치를 다시 맞춘다.
-        if (_weaponRenderer.sprite != _currentSprite)
+        // 무기 데이터가 교체되었을 때만 외형과 총구 위치를 다시 맞춘다.
+        if (_weaponData != _currentWeaponData)
         {
-            AlignMuzzleToSprite();
+            ApplyWeaponData();
         }
     }
 
@@ -98,12 +103,17 @@ public class PlayerWeapon : MonoBehaviour
         }
     }
 
+    private void ApplyWeaponData()
+    {
+        _currentWeaponData = _weaponData;
+        _weaponRenderer.sprite = _weaponData.WeaponSprite;
+        AlignMuzzleToSprite();
+    }
+
     private void AlignMuzzleToSprite()
     {
-        _currentSprite = _weaponRenderer.sprite;
-
         // 스프라이트의 오른쪽 끝 중앙을 총구로 본다. (스프라이트는 총구가 오른쪽을 향하도록 그린다)
-        Bounds spriteBounds = _currentSprite.bounds;
+        Bounds spriteBounds = _weaponRenderer.sprite.bounds;
         _muzzlePoint.localPosition = new Vector3(spriteBounds.max.x, spriteBounds.center.y, 0f);
     }
 }

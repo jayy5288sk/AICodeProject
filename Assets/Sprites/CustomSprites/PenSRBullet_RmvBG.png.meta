@@ -6,7 +6,7 @@ TextureImporter:
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 1
+    enableMipMap: 0
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -37,24 +37,24 @@ TextureImporter:
     filterMode: 1
     aniso: 1
     mipBias: 0
-    wrapU: 0
-    wrapV: 0
-    wrapW: 0
-  nPOTScale: 1
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 0
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 200
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
-  alphaIsTransparency: 0
+  alphaIsTransparency: 1
   spriteTessellationDetail: -1
-  textureType: 0
+  textureType: 8
   textureShape: 1
   singleChannelComponent: 0
   flipbookRows: 1
@@ -121,7 +121,117 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: PenSRBullet_RmvBG_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 46
+        height: 296
+      alignment: 9
+      pivot: {x: 0.51086956, y: 0.597973}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fc9f07e6ed8c3d70800000000000000
+      internalID: 9024243776202185968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenSRBullet_RmvBG_1
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 0
+        width: 108
+        height: 296
+      alignment: 9
+      pivot: {x: 0.47685185, y: 0.5996622}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93339638480e16700800000000000000
+      internalID: 531953090751443769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenSRBullet_RmvBG_2
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 0
+        width: 176
+        height: 296
+      alignment: 9
+      pivot: {x: 0.65340906, y: 0.6013514}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3af2b9c5b23d0c70800000000000000
+      internalID: 8938856591754721853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenSRBullet_RmvBG_3
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 0
+        width: 202
+        height: 296
+      alignment: 9
+      pivot: {x: 0.73762375, y: 0.5912162}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3120fce52e6406ae0800000000000000
+      internalID: -1558167533003013613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PenSRBullet_RmvBG_4
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 0
+        width: 280
+        height: 296
+      alignment: 9
+      pivot: {x: 0.7285714, y: 0.6452703}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7685d77121f6fd730800000000000000
+      internalID: 4026058715386697831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -135,7 +245,12 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      PenSRBullet_RmvBG_0: 9024243776202185968
+      PenSRBullet_RmvBG_1: 531953090751443769
+      PenSRBullet_RmvBG_2: 8938856591754721853
+      PenSRBullet_RmvBG_3: -1558167533003013613
+      PenSRBullet_RmvBG_4: 4026058715386697831
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
